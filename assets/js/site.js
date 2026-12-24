@@ -69,30 +69,40 @@ const ASK_CONSENT = true;
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
   }
 
-  /* Vapour cloud illustration: diffusion around a droplet, drawn as wrapped interferogram phase */
+  /* Vapour cloud illustration, drawn as wrapped interferogram phase.
+     Microgravity: a hemispherical cloud first, then a tall jet-like cloud (Marangoni jet).
+     Electric field: a hemispherical cloud first, then a low cloud that spreads sideways.
+     Both follow the ARLES interferograms. Ground: heavy vapour lies flat along the plate. */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PLAY = 11; /* seconds until the picture has settled */
   const FRAG = `precision highp float;
-uniform vec2 size,drop;uniform float t,g,scale;
+uniform vec2 size,drop;uniform float t,g,e,scale;
+const float R=.2,PLAY=${PLAY}.;
+float vapour(vec2 p){
+  float x=abs(p.x),y=p.y,grow=1.-exp(-t*.55),dev=smoothstep(2.5,PLAY,t);
+  float jet=dev*(1.-e)*exp(-14.*g),el=dev*e,w=.24+.62*y;
+  float pull=1.+1.3*jet*exp(-x*x/(w*w))*smoothstep(-.12,.5,y);
+  float h=.40-.07*smoothstep(.1,.5,x)+.2*smoothstep(.6,1.4,x);
+  float push=1.+1.2*el*pow(min(y/h,2.2),4.);
+  float r=max(length(vec2(x*(1.-.5*g),y*(1.+.7*g)*push/pull)),R);
+  return R/r*exp(-pow((r-R)/(.25+1.25*grow),2.));
+}
 void main(){
-  vec2 p=(gl_FragCoord.xy-drop*size)/(size.y*scale);
-  float dance=(1.-g)*.035*(sin(t*1.7)+.6*sin(t*2.9+1.));
-  float y=max(p.y,0.);
-  vec2 q=vec2(p.x*mix(1.,.36,g),(y-dance*smoothstep(0.,1.2,y))*mix(1.,2.5,g));
-  float R=.2,r=max(length(q),R);
-  float reach=1.9+.12*sin(t*.35);
-  float c=R/r*exp(-pow(r/reach,2.));
-  float ph=c*11.;
-  float w=clamp(11.*(R/(r*r)+2.*r*R/(r*reach*reach))*length(vec2(mix(1.,.36,g),mix(1.,2.5,g)))/(size.y*scale)*.9,.0001,.5);
-  float f=fract(ph);
+  float px=1./(size.y*scale);
+  vec2 p=(gl_FragCoord.xy-drop*size)*px;
+  vec2 q=vec2(p.x,max(p.y,0.));
+  float c=vapour(q);
+  float w=clamp(5.2*length(vec2(vapour(q+vec2(px,0.))-c,vapour(q+vec2(0.,px))-c)),.0001,.5);
+  float f=fract(c*5.2);
   f=f<1.-w?f/(1.-w):(1.-f)/w;
-  vec3 base=vec3(.082,.251,.722),lo=vec3(.045,.16,.5),hi=vec3(.80,.87,1.);
-  float a=smoothstep(.035,.30,c);
+  vec3 base=vec3(.0235,.051,.141),lo=vec3(.012,.027,.085),hi=vec3(.80,.87,1.);
+  float a=smoothstep(.035,.30,c)*(1.-smoothstep(1.05,1.5,p.y)); /* fade before the headline */
   vec3 col=mix(base,mix(lo,hi,f*f*(.35+.65*a)),a);
-  float px=1.5/(size.y*scale);
+  px*=1.5;
   float cap=length(vec2(p.x,p.y+.13))-.238;
   vec3 liquid=mix(vec3(1.,.36,.12),vec3(1.,.62,.42),smoothstep(-.02,.12,p.y-p.x*.25));
   col=mix(liquid,col,smoothstep(-px,px,cap));
-  col=mix(col,vec3(.047,.165,.502),smoothstep(px,-px,p.y));
+  col=mix(col,vec3(.012,.024,.075),smoothstep(px,-px,p.y));
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -108,51 +118,80 @@ void main(){
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a");
     const loc = gl.getAttribLocation(pr, "a");
     gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = n => gl.getUniformLocation(pr, n);
-    const U = { size: u("size"), drop: u("drop"), t: u("t"), g: u("g"), scale: u("scale") };
-    const state = { g: +canvas.dataset.g || 0, now: +canvas.dataset.g || 0, on: false, raf: 0 };
-    const draw = ms => {
+    const U = { size: u("size"), drop: u("drop"), t: u("t"), g: u("g"), e: u("e"), scale: u("scale") };
+    const g0 = +canvas.dataset.g || 0;
+    const state = { g: g0, now: g0, e: 0, t: still ? PLAY : 0, last: 0, on: false, raf: 0 };
+    const draw = () => {
       const d = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      state.now = still ? state.g : state.now + (state.g - state.now) * .06;
-      const home = canvas.dataset.view === "home", slim = canvas.clientWidth < 900;
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U.size, w, h);
-      gl.uniform2f(U.drop, home ? (slim ? .5 : .7) : .5, home ? (slim ? .17 : .16) : .1);
-      gl.uniform1f(U.scale, home ? (slim ? .3 : .55) : .62);
-      gl.uniform1f(U.t, still ? 0 : ms / 1000);
+      if (canvas.dataset.view === "home") {
+        /* The plate sits just above the buttons, whatever their height */
+        const slim = canvas.clientWidth < 900, box = canvas.getBoundingClientRect();
+        const foot = canvas.parentElement.querySelector(".seg").getBoundingClientRect();
+        const floor = (box.bottom - foot.top + 22) / box.height;
+        gl.uniform2f(U.drop, slim ? .5 : .8, floor);
+        gl.uniform1f(U.scale, (slim ? 195 : 325) / box.height);
+      } else {
+        gl.uniform2f(U.drop, .5, .1);
+        gl.uniform1f(U.scale, .5);
+      }
+      gl.uniform1f(U.t, state.t);
       gl.uniform1f(U.g, state.now);
+      gl.uniform1f(U.e, state.e);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    const loop = ms => { draw(ms); state.raf = state.on ? requestAnimationFrame(loop) : 0; };
-    const kick = () => { if (still) requestAnimationFrame(draw); else if (state.on && !state.raf) state.raf = requestAnimationFrame(loop); };
+    const settled = () => state.t >= PLAY && Math.abs(state.g - state.now) < .002;
+    const loop = ms => {
+      const dt = state.last ? Math.min((ms - state.last) / 1000, .1) : 0;
+      state.last = ms;
+      state.t = Math.min(state.t + dt, PLAY);
+      state.now += (state.g - state.now) * Math.min(1, dt * 4);
+      if (settled()) state.now = state.g;
+      draw();
+      state.raf = state.on && !settled() ? requestAnimationFrame(loop) : 0;
+      if (!state.raf) state.last = 0;
+    };
+    const kick = () => {
+      if (still) { state.now = state.g; requestAnimationFrame(draw); }
+      else if (state.on && !state.raf) state.raf = requestAnimationFrame(loop);
+    };
     const seen = new IntersectionObserver(es => { state.on = es[es.length - 1].isIntersecting; kick(); });
     seen.observe(canvas);
     const sized = new ResizeObserver(() => requestAnimationFrame(draw));
     sized.observe(canvas);
-    return v => { state.g = v; kick(); };
+    /* replay: start again from the young cloud */
+    return (v, replay, e = 0) => {
+      state.g = v; state.e = e;
+      if (replay && !still) { state.t = 0; state.now = v; }
+      kick();
+    };
   };
 
   for (const canvas of document.querySelectorAll(".fringe")) {
     const set = field(canvas);
     const box = canvas.closest("[data-field]");
     if (!set || !box) continue;
-    const btns = [...box.querySelectorAll("[data-set]")];
+    const btns = [...box.querySelectorAll("[data-set]")], note = box.querySelector("[data-note]");
     for (const b of btns) b.addEventListener("click", () => {
-      set(+b.dataset.set);
+      set(+b.dataset.set, true, +b.dataset.e || 0);
+      if (note) note.textContent = b.dataset.say;
       for (const o of btns) o.setAttribute("aria-pressed", o === b);
     });
     const range = box.querySelector("input[type=range]"), out = box.querySelector("output");
     if (range) {
+      let before = +range.value / 100;
       const show = () => {
         const v = +range.value / 100;
-        set(v);
-        out.textContent = v === 0 ? "0 g: vapour spreads evenly in all directions"
+        set(v, v === 0 && before > 0);
+        before = v;
+        out.textContent = v === 0 ? "0 g: a round cloud grows into a Marangoni jet"
           : v === 1 ? "1 g: heavy vapour sinks and spreads along the plate"
-          : v.toFixed(2) + " g: the cloud flattens as gravity grows";
+          : v.toFixed(2) + " g: buoyancy hides the jet and the cloud flattens";
         range.setAttribute("aria-valuetext", out.textContent);
       };
       range.addEventListener("input", show); show();
