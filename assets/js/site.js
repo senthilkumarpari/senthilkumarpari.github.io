@@ -1,10 +1,10 @@
-/* Google Analytics 4: paste your measurement ID between the quotes, for example "G-ABC123". Empty means no tracking. */
-const GA4_ID = "";
+/* Google Analytics 4 measurement ID. Empty means no tracking. */
+const GA4_ID = "G-DZGZHSYVD8";
+/* Ask visitors before Analytics loads. Set to false to remove the banner and always load Analytics. */
+const ASK_CONSENT = true;
 
 {
-  const root = document.documentElement;
-
-  if (GA4_ID) {
+  const loadAnalytics = () => {
     const s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
@@ -13,6 +13,52 @@ const GA4_ID = "";
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", GA4_ID);
+  };
+
+  /* Visitor's choice: "yes", "no" or null when not asked yet */
+  const KEY = "analytics-consent";
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const save = v => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked: ask again next time */ } };
+  let running = false;
+  const start = () => { if (!running) { running = true; loadAnalytics(); } };
+  const clearCookies = () => {
+    for (const c of document.cookie.split("; ")) {
+      const name = c.split("=")[0];
+      if (!name.startsWith("_ga")) continue;
+      for (const d of ["", "; domain=" + location.hostname]) document.cookie = name + "=; path=/; max-age=0" + d;
+    }
+  };
+
+  const ask = () => {
+    if (document.querySelector(".consent")) return;
+    const box = document.createElement("section");
+    box.className = "consent";
+    box.setAttribute("aria-label", "Cookie choice");
+    box.innerHTML = `<p>May this site use Google Analytics cookies to count visits? It works the same if you decline.</p>
+      <div><button type="button" data-v="no">Decline</button><button type="button" data-v="yes">Accept</button></div>`;
+    box.addEventListener("click", e => {
+      const v = e.target.dataset.v;
+      if (!v) return;
+      save(v);
+      box.remove();
+      if (v === "yes") start();
+      else { clearCookies(); if (running) location.reload(); }
+    });
+    document.body.append(box);
+  };
+
+  if (GA4_ID && !ASK_CONSENT) start();
+  if (GA4_ID && ASK_CONSENT) {
+    const choice = read();
+    if (choice === "yes") start();
+    else if (choice !== "no") ask();
+    const links = document.querySelector(".end .links");
+    if (links) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "choice"; b.textContent = "Cookie settings";
+      b.addEventListener("click", ask);
+      links.append(b);
+    }
   }
 
   /* Phone menu */
