@@ -198,6 +198,77 @@ void main(){
     }
   }
 
+  /* Parabolic flight: aircraft, injection and vapour share one clock, in seconds */
+  const flight = document.querySelector("[data-flight]");
+  if (flight) {
+    const UP = 2.6, STOP = 6.4, WET = 5.2, OUT = 11, END = 12.6;
+    const $ = n => flight.querySelector("[data-" + n + "]");
+    const part = { fade: $("fade"), rings: $("rings"), drop: $("drop"), front: $("front"), fill: $("fill"), plunger: $("plunger"), tip: $("tip"), plane: $("plane") };
+    const word = part.tip.querySelector("text"), btn = document.querySelector("[data-flight-btn]");
+    const ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    const rings = Array.from({ length: 9 }, () => part.rings.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path")));
+
+    const place = t => {
+      let x, y, dx, dy;
+      if (t < UP) {
+        const s = .3 + .7 * t / UP, r = 1 - s;
+        x = 10 * r ** 3 + 270 * r * r * s + 390 * r * s * s + 170 * s ** 3;
+        y = 556 * r ** 3 + 1668 * r * r * s + 1539 * r * s * s + 450 * s ** 3;
+        dx = 240 * r * r + 240 * r * s + 120 * s * s; dy = -258 * r * s - 189 * s * s;
+      } else {
+        const s = .9 * ramp(UP, OUT, t);
+        x = 170 + 280 * s; y = 450 - 440 * s * (1 - s);
+        dx = 280; dy = -440 * (1 - 2 * s);
+      }
+      const l = Math.hypot(dx, dy);
+      return [x + 26 * dy / l, y - 26 * dx / l, Math.atan2(dy, dx) * 180 / Math.PI];
+    };
+
+    const draw = t => {
+      const [x, y, turn] = place(t);
+      part.plane.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})`);
+      const push = 526 - 34 * ramp(UP, STOP, t);
+      part.fill.setAttribute("d", `M386 92H${push.toFixed(1)}V128H386z`);
+      part.plunger.setAttribute("transform", `translate(${push.toFixed(1)} 0)`);
+      part.front.setAttribute("d", `M160 217V${(217 - 54 * ramp(UP, WET, t)).toFixed(1)}`);
+      const a = 17 * Math.sqrt(ramp(WET, STOP, t));
+      part.drop.setAttribute("d", `M${160 - a} 164A${a} ${a} 0 0 1 ${160 + a} 164z`);
+      const front = t > WET + .3 ? 12 + 150 * (1 - Math.exp((WET + .3 - t) / 2.8)) : 0;
+      rings.forEach((ring, k) => {
+        const r0 = front * .74 ** k, wave = .085 * ramp(50, 120, r0);
+        ring.style.opacity = ramp(17, 22, r0) * (1 - .45 * ramp(80, 160, r0));
+        ring.setAttribute("stroke-width", 2 + 1.6 * ramp(20, 80, r0));
+        let d = "";
+        for (let i = 0; i <= 48; i++) {
+          const q = Math.PI * i / 48, r = r0 * (1 + wave * (Math.sin(3 * q + .5 * t + k) + .6 * Math.sin(5 * q - .4 * t)));
+          d += (i ? "L" : "M") + (160 + r * Math.cos(q)).toFixed(1) + " " + (164 - r * Math.sin(q)).toFixed(1);
+        }
+        ring.setAttribute("d", d);
+      });
+      part.fade.style.opacity = 1 - ramp(END - .6, END, t);
+      const begin = t < STOP - 1;
+      word.textContent = begin ? "Injection starts" : "Injection stops";
+      const from = begin ? UP : STOP;
+      part.tip.setAttribute("opacity", ramp(from, from + .3, t) * (1 - ramp(from + 2, from + 2.3, t)));
+      part.tip.setAttribute("transform", `translate(${(push + 4 - 470).toFixed(1)} 0)`);
+    };
+
+    let t = still ? 10 : 0, last = 0, raf = 0, seen = false, play = !still;
+    const loop = ms => {
+      if (last) t = (t + Math.min((ms - last) / 1000, .1)) % END;
+      last = ms;
+      draw(t);
+      raf = seen && play ? requestAnimationFrame(loop) : 0;
+      if (!raf) last = 0;
+    };
+    const kick = () => { if (seen && play && !raf) raf = requestAnimationFrame(loop); };
+    const label = () => { btn.textContent = play ? "Pause" : "Play"; btn.setAttribute("aria-label", btn.textContent + " animation"); };
+    btn.hidden = false;
+    btn.addEventListener("click", () => { play = !play; label(); kick(); });
+    label(); draw(t);
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; kick(); }).observe(flight);
+  }
+
   /* Publications: search and topic filter */
   const find = document.querySelector("#find");
   if (find) {
