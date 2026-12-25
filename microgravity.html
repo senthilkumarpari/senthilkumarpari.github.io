@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225b">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://senthilkumarpari.github.io/#person", "name": "Senthil Kumar Parimalanathan", "honorificSuffix": "Ph.D.", "alternateName": ["Senthil Kumar P", "S. K. Parimalanathan"], "url": "https://senthilkumarpari.github.io/", "image": "https://senthilkumarpari.github.io/assets/images/portrait-2024.jpg", "email": "mailto:senthil.parimalanathan@ulb.be", "jobTitle": "Researcher and Scientific Educator", "worksFor": {"@type": "CollegeOrUniversity", "name": "Université libre de Bruxelles", "department": {"@type": "Organization", "name": "Transfers, Interfaces & Processes (TIPs) laboratory", "url": "https://tips-ulb.be/"}}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras"}, {"@type": "CollegeOrUniversity", "name": "Bannari Amman Institute of Technology"}], "knowsAbout": ["Microgravity", "Droplet evaporation", "Mach-Zehnder interferometry", "Marangoni convection", "Wetting", "Combustion", "Turbulence"], "sameAs": ["https://scholar.google.com/citations?user=UT9R6QEAAAAJ", "https://orcid.org/0000-0001-7537-0020", "https://www.researchgate.net/profile/Senthil-Parimalanathan", "https://www.linkedin.com/in/senthil-kumar-parimalanathan-37143228"]}, {"@type": "Article", "headline": "Microgravity explained: from parabolic flights to the ISS", "url": "https://senthilkumarpari.github.io/microgravity.html", "image": "https://senthilkumarpari.github.io/assets/images/vider-2022-flight.jpg", "author": {"@id": "https://senthilkumarpari.github.io/#person"}, "datePublished": "2026-12-24", "about": ["Microgravity", "Parabolic flight", "Sounding rocket", "Drop tower", "International Space Station", "Droplet evaporation"]}]}</script>
 </head>
@@ -65,11 +65,11 @@
 <p>More time costs more money and gives fewer chances to repeat a test. That is why an experiment usually starts on the ground and in an aircraft, long before it reaches orbit.</p>
 <div class="plat">
 <div><b>Parabolic flight</b><div class="bar" aria-hidden="true"><i class="r" style="width:19.2%"></i><i style="width:18.6%"></i></div><div class="t">20 to 22 s<small>residual gravity about 10⁻² g</small></div></div>
-<div><b>Sounding rocket</b><div class="bar" aria-hidden="true"><i class="r" style="width:36.5%"></i><i style="width:36.5%"></i></div><div class="t">About 6 min<small>about 10⁻⁴ to 10⁻⁶ g</small></div></div>
+<div><b>Sounding rocket</b><div class="bar" aria-hidden="true"><i class="r" style="width:36.5%"></i><i style="width:34.0%"></i></div><div class="t">4 to 6 min<small>about 10⁻⁴ to 10⁻⁶ g</small></div></div>
 <div><b>Drop tower</b><div class="bar" aria-hidden="true"><i class="r" style="width:13.8%"></i><i style="width:9.6%"></i></div><div class="t">4.7 to 9.3 s<small>about 10⁻⁶ g</small></div></div>
 <div><b>Space station</b><div class="bar" aria-hidden="true"><i class="r" style="width:100.0%"></i><i style="width:91.6%"></i></div><div class="t">Weeks to months<small>continuous free fall</small></div></div>
 </div>
-<p class="soft" style="margin-top:18px">Time in microgravity on a logarithmic scale: each step of equal length is ten times longer. Orange marks the range. Sources: <a href="https://doi.org/10.1016/j.expthermflusci.2025.111687" target="_blank" rel="noopener">Parimalanathan et al. 2026</a> for aircraft and rocket, <a href="https://www.zarm.uni-bremen.de/fileadmin/user_upload/Research/Testing_and_Facilities/ZARM_BDT_PUG.pdf" target="_blank" rel="noopener">ZARM user guide</a> for the tower.</p>
+<p class="soft" style="margin-top:18px">Time in microgravity on a logarithmic scale: each step of equal length is ten times longer. Orange marks the range. Sources: <a href="https://doi.org/10.1016/j.expthermflusci.2025.111687" target="_blank" rel="noopener">Parimalanathan et al. 2026</a> for the aircraft and the larger rockets, <a href="https://www.zarm.uni-bremen.de/fileadmin/user_upload/Research/Testing_and_Facilities/ZARM_BDT_PUG.pdf" target="_blank" rel="noopener">ZARM user guide</a> for the tower.</p>
 </div></section>
 
 <section class="band blue" id="parabolic"><div class="wrap">
@@ -77,42 +77,64 @@
 <div><h2>Parabolic flights</h2>
 <p class="lead">An aircraft climbs steeply, then follows the path of a thrown ball. For 20 to 22 seconds everything inside floats.</p>
 <p>A campaign gives at least 30 parabolas, so we can change a setting and try again, with the experiment within reach. The drawback is residual gravity of about 10⁻² g, which varies during each parabola. We call it g-jitter.</p></div>
-<figure><svg class="sch" viewBox="0 0 620 300" role="img" aria-label="Path of the aircraft during one parabola: pull-up at about 1.8 g, 20 to 22 seconds of microgravity over the top, pull-out at about 1.8 g">
-<path d="M170 172 Q310 -52 450 172 L450 250 L170 250Z" fill="#fff" opacity=".14"/>
-<path d="M10 250 C90 250 125 244 170 172" fill="none" stroke="#fff" stroke-width="3"/><path d="M450 172 C495 244 530 250 610 250" fill="none" stroke="#fff" stroke-width="3"/>
-<path d="M170 172 Q310 -52 450 172" fill="none" stroke="#ff5b1f" stroke-width="6" stroke-linecap="round"/>
-<g transform="translate(310 60)" fill="#fff"><path d="M-34 0q0-6 8-6h42q14 0 20 7-6 5-20 5h-42q-8 0-8-6z"/><path d="M-4 2l-18 20h9l22-20zM-30-3l-8-15h7l12 14z"/></g>
-<text x="310" y="150" text-anchor="middle" class="b">Microgravity</text><text x="310" y="172" text-anchor="middle">20 to 22 s</text>
-<text x="20" y="282">Pull-up, about 1.8 g</text><text x="600" y="282" text-anchor="end">Pull-out, about 1.8 g</text></svg><figcaption>One parabola, not to scale</figcaption></figure>
+<figure><svg class="sch" data-flight viewBox="0 0 620 600" role="img" aria-label="Animation of one parabola and the droplet experiment. The aircraft pulls up at about 1.8 g. When microgravity starts, a syringe pushes liquid through a tube into the test chamber. A droplet forms, the injection stops, and the vapour spreads around the droplet while the aircraft flies over the top.">
+<defs><clipPath id="room"><path d="M70 24h180v140H70z"/></clipPath></defs>
+<g data-fade>
+<g clip-path="url(#room)" fill="none" stroke="#cfdcff" data-rings></g>
+<path d="M100 164a0 0 0 0 1 0 0z" fill="#ff5b1f" data-drop/>
+</g>
+<g fill="none" stroke="#fff"><path d="M160 166V250H330V110H384" stroke-width="13" stroke-linejoin="round"/><path d="M160 164V250H330V110H386" stroke="#1540b8" stroke-width="8" stroke-linejoin="round"/></g>
+<path d="M160 217V250H330V110H386" fill="none" stroke="#ff5b1f" stroke-width="8" stroke-linejoin="round"/>
+<path d="M160 217V217" stroke="#ff5b1f" stroke-width="8" data-front/>
+<g fill="none" stroke="#fff" stroke-width="5"><path d="M67 206V20M253 206V20M54 20H266"/><path d="M52 206H67M253 206H268M67 166.5H153.5M166.5 166.5H253" stroke-width="5"/></g>
+<g fill="#fff"><path d="M48 104h17v36H48zM255 104h17v36h-17zM54 52h11v18H54zM255 52h11v18h-11z"/><rect x="150" y="204" width="20" height="26" rx="3"/></g>
+<path d="M40 100v44M280 100v44" stroke="#cfdcff" stroke-width="4"/>
+<path d="M386 92H494V128H386z" fill="#ff5b1f" data-fill/><path d="M386 92H550V128H386z" fill="none" stroke="#fff" stroke-width="3"/>
+<g fill="#fff" data-plunger><path d="M0 92h9v36H0zM9 106h70v8H9zM79 88h9v44h-9z"/></g>
+<g data-tip opacity="0"><text x="470" y="34" text-anchor="middle" class="b"></text><path d="M470 46v34m-7-10l7 10 7-10" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+<path d="M10 556C90 556 130 513 170 450V556z" fill="#fff" opacity=".07"/><path d="M450 450C490 513 530 556 610 556H450z" fill="#fff" opacity=".07"/><path d="M170 450Q310 230 450 450V556H170z" fill="#fff" opacity=".16"/>
+<path d="M10 556C90 556 130 513 170 450M450 450C490 513 530 556 610 556" fill="none" stroke="#fff" stroke-width="3"/><path d="M170 450Q310 230 450 450" fill="none" stroke="#ff5b1f" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(310 316)" fill="#fff" data-plane><path d="M-40-3C-32-5-26-6-18-6H22C31-6 37-2 39 1C36 5 30 6 22 6H-14C-24 6-34 1-40-3z"/><path d="M-37-4L-43-21H-35L-20-5z"/><path d="M10 2L-13 15H-6L19 2z" stroke="#1540b8" stroke-width="1.5" stroke-linejoin="round"/></g>
+<text x="310" y="478" text-anchor="middle" class="b">Microgravity</text><text x="310" y="504" text-anchor="middle">20 to 22 s</text>
+<text x="10" y="586">Pull-up, about 1.8 g</text><text x="610" y="586" text-anchor="end">Pull-out, about 1.8 g</text></svg><div class="play"><figcaption>One parabola with a droplet injection, not to scale. The liquid is injected when microgravity starts, and its vapour then spreads around the droplet.</figcaption><button type="button" data-flight-btn hidden>Pause</button></div></figure>
+</div>
+<div class="two" style="margin-top:44px">
+<div><h3>A year of preparation</h3>
+<p style="margin-top:12px">We flew with Novespace in Bordeaux, France. ESA funded the flights, and the Belgian Science Policy Office, BELSPO, funded the equipment.</p>
+<p>It took us almost a year to prepare. I designed the hardware, and we developed the optics, the control system and the automation in-house. The setup flew twice: first with an evaporating meniscus, then with a sessile droplet. Both campaigns were based on the Drop Evaporation (DrE) project.</p></div>
+<div><h3>Safe to fly with people on board</h3>
+<p style="margin-top:12px">Researchers work next to the experiment during the flight, so every part of it has to be safe. Novespace asks each team for an Experiment Safety Data Package (ESDP). It describes the setup, its power use, its mechanical strength, the procedures in flight and the possible hazards.</p>
+<p>The team updates the document as the setup develops. Before the flights, a safety visit decides whether the equipment may fly. <a href="https://wsn.spaceflight.esa.int/docs/EUG2LGPr3/EUG2LGPr3-5-ParabolicFlights.pdf" target="_blank" rel="noopener">ESA user guide to parabolic flights</a></p></div>
+</div>
+<div class="pair">
+<figure><img src="assets/images/flight-rack-2019.jpg" width="1024" height="768" loading="lazy" alt="Padded metal rack with two screens, two keyboards and a nitrogen bottle strapped below them"><figcaption>The control rack, padded for the flight, with the nitrogen bottle strapped in below. VINNIG, November 2019.</figcaption></figure>
+<figure><img src="assets/images/optical-bench-2019.jpg" width="768" height="1024" loading="lazy" alt="Optical bench seen from above, with mirrors and lenses around a closed metal test chamber"><figcaption>The optical bench with the test chamber in the middle. We used the same setup for VIDER.</figcaption></figure>
 </div>
 <ul class="rows">
-<li><span class="when">November 2019</span><div><h3>72nd campaign at Novespace</h3><p>We recorded the vapour cloud around an evaporating HFE droplet in both microgravity and hypergravity. The campaign was organised and funded by ESA and BELSPO.</p></div></li>
-<li><span class="when">March to April 2022</span><div><h3>78th ESA campaign: VIDER</h3><p>Vapour Interferometry for Droplet Evaporation Research. At the start of each microgravity phase, a pump injected HFE-7100 through the centre of a grooved substrate, which pinned the drop. A Mach–Zehnder interferometer recorded the vapour from the side, and one button started the automated sequence.</p><p>The vapour cloud "danced" in step with the g-jitter, and our simulations reproduced the motion. Evaporation was faster when the residual gravity pointed upward, helped by Marangoni convection.</p></div></li>
+<li><span class="when">November 2019</span><div><h3>72nd ESA campaign, Novespace: VINNIG</h3><p>Vapour Interferometry in Microgravity. We set out to study droplets and ended up studying a meniscus. An amount of HFE-7100 that stayed in place on the ground came out of the injection port uncontrolled in microgravity.</p><p>Our paper calls this an injection volume anomaly. The liquid also kept coming after the pump had stopped, which we call parasitic postinjection. We suspect gas trapped in the injection line.</p><p>So we stopped the injection before the liquid rose above the plate. It then formed a meniscus at or near the end of a vertical pipe of 4&nbsp;mm inner diameter, and a Mach–Zehnder interferometer recorded the vapour cloud above it from the side. HFE-7100 vapour is heavier than air: on the ground the cloud flattens over the plate, and in microgravity it is roughly hemispherical.</p><p><a href="https://doi.org/10.1017/jfm.2024.95" target="_blank" rel="noopener">Read the meniscus paper in the Journal of Fluid Mechanics</a></p></div></li>
+<li><span class="when">22 March to 1 April 2022</span><div><h3>78th ESA campaign, Novespace: VIDER</h3><p>Vapour Interferometry for Droplet Evaporation Research. We modified the VINNIG setup to study the vapour cloud around a sessile HFE-7100 droplet, one that sits on a surface. An extra substrate with a circular groove of 2&nbsp;mm radius held the droplet's edge in place, and the liquid line was changed to inject the droplet through the centre. The measurement was again Mach–Zehnder interferometry.</p><p>Residual gravity moves the cloud. When it points down, the heavy vapour flattens. When it points up, the cloud stretches into a plume, and sideways jitter makes it sway. Each parabola has its own pattern, and our simulations reproduced the motion.</p>
+<blockquote><p>The vapour cloud "dances gracefully to the rhythm of temporal variations in <span style="white-space:nowrap">g-jitters."</span></p><footer><a href="https://doi.org/10.21203/rs.3.rs-6631590/v1" target="_blank" rel="noopener">Parimalanathan et al., preprint, 2025</a></footer></blockquote>
+<p>Evaporation was faster when the residual gravity pointed upward, helped by Marangoni convection.</p><p><a href="https://doi.org/10.1016/j.expthermflusci.2025.111687" target="_blank" rel="noopener">Read the droplet paper in Experimental Thermal and Fluid Science</a></p></div></li>
 </ul>
 <div class="two" style="margin-top:44px">
 <figure><video controls preload="none" poster="assets/images/poster-vider.jpg" width="1280" height="720"><source src="assets/videos/VIDER_V1.mp4" type="video/mp4"></video><figcaption>Working on the VIDER experiment in flight, 2022</figcaption></figure>
 <figure><video controls preload="none" poster="assets/images/poster-pfc-2019.jpg" width="1440" height="810"><source src="assets/videos/WEBSITE_PFC.mp4" type="video/mp4"></video><figcaption>Weightless at Novespace, 2019</figcaption></figure>
 </div>
-<ul class="papers"><li><a href="https://doi.org/10.1016/j.expthermflusci.2025.111687" target="_blank" rel="noopener">Dancing vapor clouds above evaporating sessile droplets: Insights from parabolic flight microgravity experiments</a>, Experimental Thermal and Fluid Science, 2026</li><li><a href="https://doi.org/10.1017/jfm.2024.95" target="_blank" rel="noopener">Evaporation from a cylindrical cavity: effect of gravity on the vapour cloud</a>, Journal of Fluid Mechanics, 2024</li></ul>
 </div></section>
 
-<section class="band" id="rockets"><div class="wrap">
-<div class="two mid">
-<figure style="color:var(--ink)"><svg class="sch" viewBox="0 0 620 380" role="img" aria-label="Path of a sounding rocket: launch from Esrange, microgravity above roughly 100 km, apogee near 260 km, parachute landing">
-<path d="M0 340 Q310 316 620 340 V380 H0Z" fill="currentColor" opacity=".16"/>
-<path d="M30 214 H590" stroke="currentColor" stroke-dasharray="4 7" opacity=".6"/>
-<path d="M150 330 C158 290 170 250 184 214" fill="none" stroke="currentColor" stroke-width="3"/><path d="M436 214 C450 250 462 290 470 330" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 7"/>
-<path d="M184 214 C225 10 395 10 436 214" fill="none" stroke="#ff5b1f" stroke-width="6" stroke-linecap="round"/>
-<g transform="translate(207 134) rotate(20)"><path d="M0-34 Q10-20 10-4 V26 H-10 V-4 Q-10-20 0-34Z" fill="#1540b8"/><path d="M-10 12l-9 18h9zM10 12l9 18h-9z" fill="#0c2a80"/></g>
-<text x="310" y="42" text-anchor="middle" class="b">About 260 km</text><text x="310" y="146" text-anchor="middle" class="b">Microgravity</text><text x="310" y="168" text-anchor="middle">about 6 minutes</text>
-<text x="590" y="205" text-anchor="end">100 km</text><text x="150" y="362" text-anchor="middle">Launch</text><text x="470" y="362" text-anchor="middle">Landing</text></svg><figcaption>Flight of a MASER sounding rocket, not to scale</figcaption></figure>
+<section class="sky" id="rockets"><div class="wrap">
 <div><h2>Sounding rockets</h2>
-<p class="lead">The rocket burns for about a minute, then coasts above the atmosphere. The experiment gets about six minutes of calm weightlessness.</p>
-<p>That is long enough to watch a droplet evaporate at 10⁻⁴ to 10⁻⁶ g, without the jitter of an aircraft. There is one flight and no second try, so the experiment has to run on its own.</p></div>
-</div>
+<p class="lead">The rocket burns for about a minute, then coasts above the atmosphere. The experiment gets between 4 and 6 minutes of calm weightlessness, depending on the rocket.</p>
+<p>Large rockets such as MASER, which carried our experiments, give about 6 minutes, and smaller ones give less. That is long enough to watch a droplet evaporate at 10⁻⁴ to 10⁻⁶ g, without the jitter of an aircraft. There is one flight and no second try, so the experiment has to run on its own.</p></div>
+<figure><svg class="arc" viewBox="0 0 800 450" role="img" aria-label="The path of a sounding rocket, one continuous parabola that peaks at about 250 km and gives 4 to 6 minutes of microgravity">
+<path d="M20 450Q400 -350 780 450" fill="none" stroke="#ff5b1f" stroke-width="6"/>
+<g transform="translate(210 150) rotate(43.5)" fill="#fff"><path d="M0-40Q11-24 11-6V28H-11V-6Q-11-24 0-40Z"/><path d="M-11 12l-10 20h10zM11 12l10 20h-10z"/></g>
+<text x="400" y="128" text-anchor="middle" class="b">About 250 km</text><text x="400" y="212" text-anchor="middle" class="b">Microgravity</text><text x="400" y="246" text-anchor="middle">4 to 6 minutes</text></svg></figure>
+</div></section>
+<section class="band"><div class="wrap">
 <ul class="rows">
 <li><span class="when">24 June 2019</span><div><h3>ARLES on MASER 14, Esrange, Sweden</h3><p>Advanced Research on Liquid Evaporation in Space evaporated HFE-7100 droplets one after another, with and without an electric field, while interferometers and an infrared camera recorded them. It was a joint ESA experiment of 11 institutes, ULB among them.</p><p>In the analysis I co-authored, the vapour cloud plays an active role: thermal Marangoni flow drives a jet of vapour away from the drop, and the electric field sets the vapour in motion as well.</p></div></li>
-<li><span class="when">23 November 2022</span><div><h3>ARLES flies again on SubOrbital Express 3 (MASER 15)</h3><p>The second flight studied drops of different liquids, again with an electric field, to understand effects such as the "coffee stain" that a drying drop leaves behind. <a href="https://sscspace.com/news/twelve-experiments-to-space-from-sweden/" target="_blank" rel="noopener">Mission page at SSC</a></p></div></li>
+<li><span class="when">23 November 2022</span><div><h3>ARLES flies again on SubOrbital Express 3 (MASER 15)</h3><p>The second flight studied drops of different liquids, again with an electric field, to understand effects such as the "coffee stain" that a drying drop leaves behind. <a href="https://sscspace.com/news/twelve-experiments-to-space-from-sweden/" target="_blank" rel="noopener">Mission page at SSC</a></p><p>This flight is the subject of a documentary, and I appear in it. <a href="https://www.youtube.com/watch?v=9Oq8a-EJSIM&amp;t=40s" target="_blank" rel="noopener">Watch Microgravity: How Earth can benefit from space</a></p></div></li>
 </ul>
 <ul class="papers"><li><a href="https://doi.org/10.1021/acs.langmuir.3c00689" target="_blank" rel="noopener">Active Role of Vapor Clouds around Evaporating Sessile Droplets in Microgravity: Marangoni Jets and Electroconvection</a>, Langmuir, 2023</li></ul>
 </div></section>
@@ -133,7 +155,7 @@
 <text x="478" y="180" class="b">Catapult</text><text x="478" y="204">up and down</text><text x="478" y="226">9.3 s</text></svg><figcaption>Drop and catapult modes, not to scale</figcaption></figure>
 </div>
 <ul class="rows">
-<li><span class="when">22 February to 5 March 2027, planned</span><div><h3>ELECTED: water electrolysis at the Bremen drop tower</h3><p>Electrolysis uses an electric current to split water into hydrogen and oxygen, which appear as bubbles on the electrodes. On Earth buoyancy pulls the bubbles off and stirs the liquid. In microgravity they stay attached longer and cover part of the electrode, so less of it can work.</p><p>We will film single bubbles growing on a microelectrode with a high-speed camera while recording the current, then compare the drops with the same experiment on the ground. Better control of these bubbles matters for making oxygen in spacecraft and hydrogen on Earth. The work is part of PRODEX, an ESA programme.</p></div></li>
+<li><span class="when">22 February to 5 March 2027, planned</span><div><h3>ELECTED: water electrolysis at the Bremen drop tower</h3><p>Electrolysis uses an electric current to split water into hydrogen and oxygen, which appear as bubbles on the electrodes. On Earth buoyancy pulls the bubbles off and stirs the liquid. In microgravity they stay attached longer and cover part of the electrode, so less of it can work.</p><p>The goal is to study hydrogen and oxygen bubbles in microgravity. We will film single bubbles growing on a microelectrode with a high-speed camera while recording the current, then compare the drops with the same experiment on the ground. Better control of these bubbles matters for making oxygen in spacecraft and hydrogen on Earth. The work is part of PRODEX, an ESA programme.</p><figure class="mid-fig"><img src="assets/images/elected-setup.jpg" width="671" height="457" loading="lazy" alt="Computer drawing of the ELECTED setup: camera, lenses, test cell and electronics on a round platform"><figcaption>Design of the ELECTED setup</figcaption></figure></div></li>
 </ul>
 </div></section>
 
@@ -151,8 +173,6 @@
 <div class="two wide" style="margin-top:56px">
 <div><h3>Preparing on the ground</h3>
 <p style="margin-top:12px">Before the flight we measured evaporation rates through a centimetre-wide square chimney, the geometry of the space experiment, and compared vapour interferometry with simulation.</p>
-<h3 style="margin-top:32px">Drop Evaporation (DrE)</h3>
-<p style="margin-top:12px">A second experiment is planned for the same facility. The VIDER flights in 2022 were a test run for it, and their results show how g-jitter changes what an aircraft can measure.</p>
 <ul class="papers"><li><a href="https://doi.org/10.1063/5.0231560" target="_blank" rel="noopener">Ground tests for a future space experiment: Evaporation rates through a centimetric square chimney by vapor interferometry and simulation</a>, Physics of Fluids, 2024</li><li><a href="https://doi.org/10.1016/j.expthermflusci.2025.111579" target="_blank" rel="noopener">Mach–Zehnder interferometry for fluid physics experiments involving contact lines and phase change</a>, Experimental Thermal and Fluid Science, 2026</li></ul></div>
 <figure><img src="assets/images/test-rig-lab.jpg" width="1400" height="1050" loading="lazy" alt="Senthil assembling the optical test rig in the TIPs laboratory with a colleague"><figcaption>Building the flight test rig at the TIPs laboratory, ULB</figcaption></figure>
 </div>
@@ -166,6 +186,6 @@
 <p>Personal: <a href="mailto:senthilkumarphoton@gmail.com">senthilkumarphoton@gmail.com</a><br><a href="https://tips-ulb.be/" target="_blank" rel="noopener">TIPs laboratory</a>, Université libre de Bruxelles, Brussels, Belgium</p>
 <div class="links"><a href="https://scholar.google.com/citations?user=UT9R6QEAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-7537-0020" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Senthil-Parimalanathan" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/senthil-kumar-parimalanathan-37143228" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></footer>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=20261225b"></script>
 </body>
 </html>
