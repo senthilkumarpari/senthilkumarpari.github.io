@@ -269,6 +269,38 @@ void main(){
     new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; kick(); }).observe(flight);
   }
 
+  /* Electrolysis: play the bubble drawing again */
+  const again = document.querySelector("[data-replay]");
+  if (again && !still) {
+    again.hidden = false;
+    again.addEventListener("click", () => {
+      for (const a of document.querySelector(".cell").getAnimations({ subtree: true })) { a.cancel(); a.play(); }
+    });
+  }
+
+  /* Electrolysis: bubble film with its measured width */
+  const film = document.querySelector(".shot video"), stop = document.querySelector("[data-film]");
+  if (film && stop) {
+    const plot = document.querySelector(".trace"), dot = plot.querySelector("circle"), w = JSON.parse(plot.dataset.w);
+    let held = still;
+    const label = () => { stop.textContent = film.paused ? "Play" : "Pause"; };
+    const play = () => { film.play().catch(() => {}); };
+    const tick = () => {
+      const i = Math.min(w.length - 1, Math.floor(film.currentTime * 31.25));
+      dot.setAttribute("cx", 58 + i * 570 / 328);
+      dot.setAttribute("cy", 206 - w[i] / 371 * 170);
+      if (!film.paused) requestAnimationFrame(tick);
+    };
+    film.controls = false;
+    stop.hidden = false;
+    film.addEventListener("play", () => { label(); tick(); });
+    film.addEventListener("pause", label);
+    film.addEventListener("seeked", tick);
+    stop.addEventListener("click", () => { held = !film.paused; held ? film.pause() : play(); });
+    new IntersectionObserver(e => { e[0].isIntersecting ? held || play() : film.pause(); }, { threshold: .3 }).observe(film);
+    label();
+  }
+
   /* Publications: search and topic filter */
   const find = document.querySelector("#find");
   if (find) {
